@@ -1,0 +1,27 @@
+name: flutter_movieapp
+description: "Aplicativo Flutter que consome a API do The Movie Database. Lista feeds, permite buscar por título, ordenar, paginar e ver detalhes. Aplicação fictícia sem fins lucrativos e comerciais."
+              
+
+publish_to: 'none' # Remove this line if you wish to publish to pub.dev
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.9.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  http: ^1.2.2
+
+  cupertino_icons: ^1.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^5.0.0
+
+flutter:
+
+  uses-material-design: true
