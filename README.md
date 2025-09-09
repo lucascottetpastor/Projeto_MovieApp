@@ -1,16 +1,44 @@
-# flutter_movieapp
+# 🎬 CineRadar — Busca de Filmes
 
-A new Flutter project.
+Aplicativo **Flutter** para pesquisar filmes usando a API do **The Movie Database**.  
+Explore feeds (populares, em cartaz, melhores avaliados e em alta), busque por título, **ordene por ano** (e por **título** no empate), alterne entre **lista** e **grade**, pagine por rolagem e abra a **ficha do filme** com pôster e informações.
 
-## Getting Started
+---
 
-This project is a starting point for a Flutter application.
+## 🚀 Funcionalidades
+- **Feeds prontos**: Populares, Em cartaz, Melhores avaliados e Em alta (semana)  
+- **Busca por título** com *debounce* (menos requisições)  
+- **Ordenação** por ano e, em empate, por título  
+- **Lista ↔ Grade** com um toque  
+- **Paginação** por rolagem (carrega mais ao chegar ao fim)  
+- **Pull-to-refresh** para atualizar rapidamente  
+- **Detalhe do filme** com pôster, ano, nota, votos, idioma, duração e sinopse  
+- **Animação Hero** no pôster (lista/grade → detalhe)  
+- **Tratamento de erro/estado vazio** e indicador de carregamento
 
-A few resources to get you started if this is your first Flutter project:
+---
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+## 🔧 Tecnologias e Dependências
+- **Linguagem**: Dart 3+  
+- **Framework**: Flutter 3+
+- **HTTP**: `http: ^1.2.2`  
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+---
+
+## 🌐 API
+**Feeds:** `/3/movie/popular`, `/3/movie/now_playing`, `/3/movie/top_rated`, `/3/trending/movie/week`  
+**Busca:** `/3/search/movie?query=...`  
+**Detalhe:** `/3/movie/{id}`  
+**Imagens:** `https://image.tmdb.org/t/p/w500{poster_path}`  
+**Parâmetros:** `language=pt-BR`, `include_adult=false`, `page=N`
+
+---
+
+## 🧠 Decisões de Implementação
+**setState:** suficiente para poucas telas  
+**Debounce** na busca para reduzir chamadas  
+**Paginação** com `ScrollController`  
+**Ordenação estável:** ano -> título
+
+
+
